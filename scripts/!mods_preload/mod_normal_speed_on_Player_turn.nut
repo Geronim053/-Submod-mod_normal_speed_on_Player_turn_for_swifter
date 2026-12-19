@@ -6,8 +6,6 @@
 	MH = null,
 	// MSU Object
 	Mod = null,
-
-	tempSpeedSetting = 1,
 	lastActorWasPlayerBool = false,
 }
 

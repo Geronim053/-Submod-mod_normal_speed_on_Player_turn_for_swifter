@@ -4,13 +4,11 @@
 	{
 		if (this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool) {
 			if (this.m.IsControlledByPlayer ){
-				::ModNormalSpeedOnPlayerTurn.tempSpeedSetting = ::Time.getVirtualSpeed();
+				
 				::Time.setVirtualSpeed(1);
-
-
 			}
 			else {
-				::Time.setVirtualSpeed(::ModNormalSpeedOnPlayerTurn.tempSpeedSetting);
+				::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed"));
 			}
 
 			::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = this.m.IsControlledByPlayer; 
@@ -26,13 +24,11 @@
 	{
 		if (this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool) {
 			if (this.m.IsControlledByPlayer ){
-				::ModNormalSpeedOnPlayerTurn.tempSpeedSetting = ::Time.getVirtualSpeed();
+				
 				::Time.setVirtualSpeed(1);
-
-
 			}
 			else {
-				::Time.setVirtualSpeed(::ModNormalSpeedOnPlayerTurn.tempSpeedSetting);
+				::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed"));
 			}
 
 			::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = this.m.IsControlledByPlayer; 

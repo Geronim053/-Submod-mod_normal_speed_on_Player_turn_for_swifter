@@ -18,8 +18,7 @@
 		//solve through local variable?
 			//benefit: more elegant + less space/calc required
 				//but im not entirely sure how availability would work
-		//reset globals?
-		//reset speed?
+		
 
 	}}.onBattleEnded;
 });

@@ -3,7 +3,7 @@
 	q.onTurnStart =  @(__original) { function onTurnStart()
 	{
 		if (this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool) {
-			if (this.m.IsControlledByPlayer ){
+			if (this.m.IsControlledByPlayer){
 				
 				::Time.setVirtualSpeed(1);
 			}
@@ -39,9 +39,5 @@
 
 	}}.onTurnResumed;
 	
-	//onBattleStart? onBattleEnd?
-	//onSpeedsettingchange
-		//how does it work? use the mods system instead?
-
-
+	
 });

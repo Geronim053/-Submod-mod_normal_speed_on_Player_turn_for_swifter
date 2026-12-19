@@ -10,6 +10,7 @@
 	}}.init;
 	*/
 
+	//is this even necessary?
 	q.onBattleEnded = @(__original) { function onBattleEnded() 
 	{
 		::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed"));

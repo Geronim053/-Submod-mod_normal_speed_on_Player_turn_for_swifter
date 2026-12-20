@@ -13,12 +13,13 @@
 	//is this even necessary?
 	q.onBattleEnded = @(__original) { function onBattleEnded() 
 	{
-		::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed"));
+		::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").Value);
 			//does that fuck with things?
 		::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = false;
 		//solve through local variable?
 			//benefit: more elegant + less space/calc required
 				//but im not entirely sure how availability would work
+		return __original();
 		
 
 	}}.onBattleEnded;

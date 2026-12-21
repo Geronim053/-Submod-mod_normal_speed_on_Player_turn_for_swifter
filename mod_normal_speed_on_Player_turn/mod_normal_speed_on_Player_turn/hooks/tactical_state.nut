@@ -1,0 +1,33 @@
+::ModNormalSpeedOnPlayerTurn.MH.hook("scripts/states/tactical_state", function(q)
+{
+	
+	//idk, might need some thought
+	/*
+	q.init = @(__original) { function init() 
+	{
+		::ModNormalSpeedOnPlayerTurn.tempSpeedSetting = ::Time.getVirtualSpeed()
+
+	}}.init;
+	*/
+
+	//is this even necessary?
+	q.onBattleEnded = @(__original) { function onBattleEnded() 
+	{
+		::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").getValue());
+			//does that fuck with things?
+		::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = false;
+		//solve through local variable?
+			//benefit: more elegant + less space/calc required
+				//but im not entirely sure how availability would work
+		return __original();
+		
+
+	}}.onBattleEnded;
+
+	q.setPause = @(__original) function( _f ) {
+		local wasPlayerTurnBool = (::Time.getVitualSpeed() == 1);
+
+		__original(_f);
+		if (!_f && wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
+	}
+});

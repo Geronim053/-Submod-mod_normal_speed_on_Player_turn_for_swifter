@@ -14,7 +14,7 @@
 // https://bbmodding.enduriel.com/docs/modern-hooks/mod-object/
 ::ModNormalSpeedOnPlayerTurn.MH = ::Hooks.register(::ModNormalSpeedOnPlayerTurn.ID, ::ModNormalSpeedOnPlayerTurn.Version, ::ModNormalSpeedOnPlayerTurn.Name);
 ::ModNormalSpeedOnPlayerTurn.MH.require("mod_msu", "mod_swifter");
-::ModNormalSpeedOnPlayerTurn.MH.queue(">mod_msu", function(){
+::ModNormalSpeedOnPlayerTurn.MH.queue(">mod_msu", ">mod_swifter", function(){
 	// Instantiate the MSU Object
 	// https://github.com/MSUTeam/MSU/wiki/Mod
 	::ModNormalSpeedOnPlayerTurn.Mod = ::MSU.Class.Mod(::ModNormalSpeedOnPlayerTurn.ID, ::ModNormalSpeedOnPlayerTurn.Version, ::ModNormalSpeedOnPlayerTurn.Name);

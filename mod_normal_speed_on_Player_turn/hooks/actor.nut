@@ -3,7 +3,7 @@
 	q.onTurnStart =  @(__original) { function onTurnStart()
 	{
 		
-		if (this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool) {
+		if ((this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool) && !this.Tactical.State.isFleeing()) {
 			if (this.m.IsControlledByPlayer){
 				
 				::Time.setVirtualSpeed(1);
@@ -27,7 +27,7 @@
 	q.onTurnResumed =  @(__original) { function onTurnResumed()
 	{
 
-		if (this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool) {
+		if (this.m.IsControlledByPlayer != ::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool && !this.Tactical.State.isFleeing()) {
 			if (this.m.IsControlledByPlayer){
 				
 				::Time.setVirtualSpeed(1);

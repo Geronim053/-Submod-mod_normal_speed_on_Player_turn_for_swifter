@@ -11,7 +11,7 @@
 			}
 			else {
 				
-				::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").Value);
+				::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").getValue());
 				
 			}
 
@@ -35,7 +35,7 @@
 			}
 			else {
 				
-				::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").Value);
+				::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").getValue());
 				
 			}
 

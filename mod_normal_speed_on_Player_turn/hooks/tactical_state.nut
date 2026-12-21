@@ -13,7 +13,7 @@
 	//is this even necessary?
 	q.onBattleEnded = @(__original) { function onBattleEnded() 
 	{
-		::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").Value);
+		::Time.setVirtualSpeed(::Swifter.Mod.ModSettings.getSetting("CombatSpeed").getValue());
 			//does that fuck with things?
 		::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = false;
 		//solve through local variable?
@@ -23,4 +23,11 @@
 		
 
 	}}.onBattleEnded;
+
+	q.setPause = @(__original) function( _f ) {
+		local wasPlayerTurnBool = (::Time.getVitualSpeed() == 1);
+
+		__original(_f);
+		if (!_f && wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
+	}
 });

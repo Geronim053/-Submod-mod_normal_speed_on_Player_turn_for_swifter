@@ -25,9 +25,11 @@
 	}}.onBattleEnded;
 
 	q.setPause = @(__original) function( _f ) {
-		local wasPlayerTurnBool = (::Time.getVitualSpeed() == 1);
+		local wasPlayerTurnBool = (::Time.getVirtualSpeed() == 1);	//might not actually be working
+		::logInfo("wasPlayerTurnBool: " + wasPlayerTurnBool );
 
 		__original(_f);
+		::logInfo("_f: " + _f );
 		if (!_f && wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
 	}
 });

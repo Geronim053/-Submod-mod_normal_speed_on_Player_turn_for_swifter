@@ -26,11 +26,11 @@
 
 	q.setPause = @(__original) function( _f ) {
 		local wasPlayerTurnBool = (::Time.getVirtualSpeed() == 1);	//might not actually be working, but seems to do so
-		::logInfo("wasPlayerTurnBool: " + wasPlayerTurnBool );
-		//::logInfo("_f: " + _f);
+		
+		
 
 		__original(_f);		//ngl, no clue what exactly happens in vanilla, im just throwing shit at the wall
-		//::logInfo("_f: " + _f );
+		
 		if (wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
 	}
 });

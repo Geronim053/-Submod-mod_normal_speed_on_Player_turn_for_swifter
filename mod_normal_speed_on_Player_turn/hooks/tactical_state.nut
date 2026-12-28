@@ -36,9 +36,10 @@
 		if (wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
 	}}.setPause;
 
+
 	q.onInit = @(__original) {function onInit() {
-		::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = false;
-		__original();
+		::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = false;	//a local would be cool, me thinks
+		__original();				//then again, im too lazy to figure that shit out
 	}}.onInit;
 	
 });

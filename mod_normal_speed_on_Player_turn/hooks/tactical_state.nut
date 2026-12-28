@@ -24,13 +24,13 @@
 
 	}}.onBattleEnded;
 
-	q.setPause = @(__original) function( _f ) {
-		local wasPlayerTurnBool = (::Time.getVirtualSpeed() == 1);	//might not actually be working, but seems to do so
+	q.setPause = @(__original) {function setPause( _f ) {
+		local wasPlayerTurnBool = (::Time.getVirtualSpeed() == 1);	
 		
 		
 
 		__original(_f);		//ngl, no clue what exactly happens in vanilla, im just throwing shit at the wall
 		
 		if (wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
-	}
+	}}.setPause;
 });

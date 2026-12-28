@@ -1,6 +1,8 @@
 ::ModNormalSpeedOnPlayerTurn.MH.hook("scripts/states/tactical_state", function(q)
 {
-	
+	//perhaps the strange speed at battle-start comes from aborting battle
+	//so... we would need to have a case for that.
+
 	//idk, might need some thought
 	/*
 	q.init = @(__original) { function init() 
@@ -33,4 +35,10 @@
 		
 		if (wasPlayerTurnBool) ::Time.setVirtualSpeed(1);
 	}}.setPause;
+
+	q.onInit = @(__original) {function onInit() {
+		::ModNormalSpeedOnPlayerTurn.lastActorWasPlayerBool = false;
+		__original();
+	}}.onInit;
+	
 });
